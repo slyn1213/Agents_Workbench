@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的工作台 · Agents_Workbench — 在一个窗口里看清 AI 助手的近期进展</title>
+  <meta name="description" content="刚才哪个助手做到了哪一步？Agents_Workbench（我的工作台）将多个本机 AI 助手的可读工作进展汇总到同一 Windows 桌面窗口，先预览结果，需要时回到原对话接着做。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="我的工作台 · Agents_Workbench">
+  <meta property="og:description" content="Pick up where you left off across AI agents. Check recent work, preview results inline, and reopen supported conversations on Windows x64.">
+  <meta property="og:image" content="./images/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.config.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Agents_Workbench">
+        <img src="./mark.svg" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-cn" data-i18n="brand.cnPrefix">我的工作台 · </span><span>Agents_Workbench</span></span>
+        <span class="version-pill" id="releaseBadgeNav">v0.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#preview" data-i18n="nav.preview">界面预览</a>
+        <a href="#walkthrough" data-i18n="nav.views">两层视图</a>
+        <a href="#sources" data-i18n="nav.sources">来源支持</a>
+        <a href="#setup" data-i18n="nav.setup">首次使用</a>
+        <a href="#api" data-i18n="nav.api">本机 API</a>
+        <a href="#limits" data-i18n="nav.limits">边界与致谢</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换浅色或深色外观" title="Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 0 1 9.7 3.8a8.2 8.2 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+
+        <a class="btn btn-ghost nav-star" id="navGithubBtn" href="#limits">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.17s1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 0 1 .12 3.17 4.63 4.63 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.86 2.86 0 0 1 .82 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+          <span class="star-count" id="navStarCount" hidden></span>
+        </a>
+
+        <a class="btn btn-primary nav-dl" id="navDownloadBtn" href="#setup">
+          <span data-i18n="nav.start">开始使用</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="meta-line">
+            <span class="meta-chip" id="heroTag">v0.1.0</span>
+            <span class="meta-chip">Windows x64</span>
+            <span class="meta-chip">WebView2</span>
+            <span class="meta-chip" data-i18n="hero.metaLocal">本机索引 · 简体中文界面</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">
+            <span data-i18n="hero.titleLine1">刚才哪个助手做到了哪一步？</span><br>
+            <span data-i18n="hero.titleLine2">在一个窗口里看清进展</span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.subtitle">
+            上午让一个助手查问题，下午换另一个改设计，晚上只记得“好像有人做完了”。我的工作台把多个本机 AI 助手的可读记录汇到同一个桌面窗口里：先看摘要与结果，需要继续讨论时再回到支持的原应用。
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" id="heroDownloadBtn" href="#setup">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <span id="heroDownloadLabel" data-i18n="hero.ctaStart">安装与首次使用</span>
+            </a>
+
+            <a class="btn btn-secondary btn-lg" href="#sources" data-i18n="hero.ctaSources">
+              查看 5 个来源 + 本机 API
+            </a>
+
+            <a class="btn btn-subtle btn-lg" href="#api" data-i18n="hero.ctaApi">
+              接入自有 Agent
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Desktop Showcase using Authentic Screenshots -->
+        <div class="preview-block" id="preview">
+          <div class="preview-toolbar">
+            <div class="screen-tabs" role="tablist" aria-label="Workbench views">
+              <button type="button" class="screen-tab on" role="tab" aria-selected="true" data-screen="agent-tiles" data-i18n="preview.tabTiles">Agent · 缩略图</button>
+              <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="agent-detail" data-i18n="preview.tabDetail">Agent · 详情</button>
+              <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="recent" data-i18n="preview.tabRecent">最近工作 · 列表</button>
+              <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="result" data-i18n="preview.tabResult">看结果 · 展开预览</button>
+            </div>
+            <span class="preview-note" data-i18n="preview.note">本机 Windows 演示数据截图，右上角可切换浅色 / 深色主题</span>
+          </div>
+
+          <div class="workbench-shell">
+            <div class="win-chrome">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="win-addr">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="stageWindowTitle">最近工作 · Agent → 缩略图</span>
+              </div>
+              <div class="win-pill" id="stageThemePill">1280 × 800 · Light</div>
+            </div>
+
+            <div class="stage-frame">
+              <img id="stageImage" src="./images/workbench-agent-tiles-light.png" alt="我的工作台 Agent 分组缩略图主界面" width="1280" height="800">
+            </div>
+
+            <div class="stage-caption-bar">
+              <div class="stage-caption-text" id="stageCaption">
+                按 Agent 分组的缩略图主视图：组与组内记录按最近更新排序，多来源时每组默认展示最近 3 条，Codex 的「检查工作台的会话预览」附带预览缩略图。
+              </div>
+              <span class="stage-caption-badge" id="stageCaptionBadge">Demo data</span>
+            </div>
+          </div>
+
+          <!-- Synchronized 1-minute walkthrough along the exact Codex task -->
+          <div class="walk-strip" role="group" aria-label="One-minute walkthrough">
+            <button type="button" class="walk-step" data-walk="recent">
+              <span class="walk-num">01</span>
+              <strong data-i18n="walk.s1Title">在最近工作里发现新回复</strong>
+              <span data-i18n="walk.s1Desc">15:36 Codex 的「检查工作台的会话预览」亮起未读蓝点。</span>
+            </button>
+            <button type="button" class="walk-step on" data-walk="agent-tiles">
+              <span class="walk-num">02</span>
+              <strong data-i18n="walk.s2Title">切到 Agent 分组看缩略图</strong>
+              <span data-i18n="walk.s2Desc">在 Codex 组内扫览摘要与界面缩略图，确认是否需要跟进。</span>
+            </button>
+            <button type="button" class="walk-step" data-walk="result">
+              <span class="walk-num">03</span>
+              <strong data-i18n="walk.s3Title">点「看结果」展开预览</strong>
+              <span data-i18n="walk.s3Desc">留在工作台内展开摘要、「查看界面样例」和「详情与原件」。</span>
+            </button>
+            <button type="button" class="walk-step" data-walk="handoff">
+              <span class="walk-num">04</span>
+              <strong data-i18n="walk.s4Title">点「回到 Codex」接着做</strong>
+              <span data-i18n="walk.s4Desc">需要继续讨论时点击卡片右下角入口，请求原应用打开对应会话。</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Layer Views & Core Desktop Design -->
+    <section class="section section-alt" id="walkthrough">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="views.title">两层视图切换，保留真实信息密度</h2>
+          <p data-i18n="views.subtitle">
+            你依然在各自的原应用里与助手协作；我的工作台负责把已登记来源在本机可读的记录聚合在一起，让你按时间或按 Agent 快速回看，不再在多个窗口之间反复切换。
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-meta" data-i18n="views.p1Meta">最近工作 · 工作流索引</div>
+            <h3 data-i18n="views.p1Title">先定分组，再定阅读密度</h3>
+            <p data-i18n="views.p1Desc">上排在「列表」「缩略图」「Agent」间切换；进入 Agent 分组后，再切换「详情」或「缩略图」。组内切换保留当前展开内容，视图选择在本机记住。</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-meta" data-i18n="views.p2Meta">运行信号 · 阅读标记</div>
+            <h3 data-i18n="views.p2Title">运行中、已读、未读互不混淆</h3>
+            <p data-i18n="views.p2Desc">运行状态与阅读标记分开显示，手动已读/未读标记留在工作台本地。最近更新不代表任务已完成；若来源中断，页面可能只保留历史记录。</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-meta">Ctrl + K</div>
+            <h3 data-i18n="views.p3Title">当前视图快速筛选与检索</h3>
+            <p data-i18n="views.p3Desc">按 Ctrl+K 搜索当前视图里的工作、步骤或助手。多来源浏览时每组默认显示最近 3 条并可展开；筛单一来源或搜索时直接列出全部匹配结果。</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-meta" data-i18n="views.p4Meta">我的项目 · 待整理 · 定时与后台</div>
+            <h3 data-i18n="views.p4Title">不止回看最近工作</h3>
+            <p data-i18n="views.p4Desc">除「最近工作」和「工作流索引」外，侧边栏还提供项目归类、未归属的待整理会话以及定时记录，方便把零散对话整理进长期工作里。</p>
+          </article>
+        </div>
+
+        <div class="layer-card">
+          <div class="layer-head">
+            <strong data-i18n="views.layerTitle">两层切换规则一览</strong>
+            <span class="mono-pill" data-i18n="views.layerPill">最近更新在前 · 未标时间排后</span>
+          </div>
+          <div class="layer-grid">
+            <div class="layer-box">
+              <span class="layer-tag l1" data-i18n="views.l1Tag">第一层 · 上排主切换</span>
+              <div class="layer-pills">
+                <span data-i18n="views.l1Opt1">列表</span>
+                <span data-i18n="views.l1Opt2">缩略图</span>
+                <span class="accent">Agent</span>
+              </div>
+              <p data-i18n="views.l1Desc">「最近工作」与「工作流索引」均支持。按日期混排查看列表或缩略图，或一键切到按 Agent 来源分组。</p>
+            </div>
+            <div class="layer-box">
+              <span class="layer-tag l2" data-i18n="views.l2Tag">第二层 · Agent 组内切换</span>
+              <div class="layer-pills">
+                <span data-i18n="views.l2Opt1">详情</span>
+                <span class="accent" data-i18n="views.l2Opt2">缩略图</span>
+              </div>
+              <p data-i18n="views.l2Desc">保留相同的 Agent 分组与最近更新排序。多来源时每组默认展示最近 3 条（支持展开）；切换模式不会折叠已打开的结果预览。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources Compatibility Matrix -->
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sources.title">来源支持与回到原应用</h2>
+          <p data-i18n="sources.subtitle">
+            内置聚合五个本机来源，并提供面向自有助手的本机 Agent API。不同来源的本机数据结构与桌面入口不同，下表把“能看到什么”和“按钮能回到哪里”分开说明。
+          </p>
+        </div>
+
+        <div class="compat-card">
+          <div class="table-wrap">
+            <table class="compat-table">
+              <thead>
+                <tr>
+                  <th data-i18n="sources.colSource">来源</th>
+                  <th data-i18n="sources.colSee">能看到什么</th>
+                  <th data-i18n="sources.colReturn">按钮能回到哪里</th>
+                </tr>
+              </thead>
+              <tbody id="compatBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting Started & Local Agent API -->
+    <section class="section section-alt" id="setup">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="setup.title">Windows 首次使用三步与适用环境</h2>
+          <p data-i18n="setup.subtitle">
+            面向 Windows x64 桌面环境，采用 Tauri、React、Rust 与本机 SQLite 索引构建，支持浅色与深色外观切换。
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3 data-i18n="setup.s1Title">准备 Windows x64 与 WebView2</h3>
+            <p data-i18n="setup.s1Desc">确认电脑为 Windows x64，已装好 Microsoft Edge WebView2。下载 v0.1.0 安装包，核对发布页上的 SHA-256 后运行。</p>
+            <div class="step-rule">Windows x64 · WebView2</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3 data-i18n="setup.s2Title">启动并确认本机来源</h3>
+            <p data-i18n="setup.s2Desc">打开「我的工作台」，在左下角来源区核对已登记的本机来源。应用只读取已接入来源在本机可读的记录。</p>
+            <div class="step-rule" data-i18n="setup.s2Rule">本机 SQLite 索引 · 简体中文界面</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3 data-i18n="setup.s3Title">打开「最近工作」看结果</h3>
+            <p data-i18n="setup.s3Desc">进入「最近工作」，可按时间或 Agent 分组查看进展，点击任意一条记录的「看结果」先读摘要，需要继续时再回到原应用。</p>
+            <div class="step-rule" data-i18n="setup.s3Rule">Ctrl+K 搜索 · 浅色 / 深色切换</div>
+          </article>
+        </div>
+
+        <div class="req-grid">
+          <div class="req-card">
+            <h3 data-i18n="setup.envTitle">已验证运行环境</h3>
+            <ul class="plain-list">
+              <li data-i18n="setup.env1">操作系统：Windows x64，需具备 Microsoft Edge WebView2。</li>
+              <li data-i18n="setup.env2">技术栈：Tauri、React、Rust 与本机 SQLite 索引。</li>
+              <li data-i18n="setup.env3">界面语言：v0.1.0 提供简体中文桌面界面，支持浅色与深色外观切换。</li>
+            </ul>
+          </div>
+
+          <div class="req-card">
+            <h3 data-i18n="setup.buildTitle">v0.1.0 发行与安全提示</h3>
+            <ul class="plain-list">
+              <li data-i18n="setup.build1">Windows x64 安装包未签名。请在 GitHub 发布页核对文件名和 SHA-256 校验值。</li>
+              <li data-i18n="setup.build2">文档不提供虚构下载链接，也不会引导用户绕过操作系统安全提示。</li>
+              <li data-i18n="setup.build3">不建议将本机数据库、个人会话记录或密钥文件上传到公开仓库或 Issue。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Developer Entry: Local Agent API -->
+        <div class="api-card" id="api">
+          <div class="api-head">
+            <h3 data-i18n="api.title">开发者入口：本机 Agent API</h3>
+            <span class="mono-pill" data-i18n="api.pill">自有 Agent 本地接入</span>
+          </div>
+          <p class="api-desc" data-i18n="api.desc">
+            如果你有自己编写的 AI 助手，可以通过内置的本机 Agent API 把工作流进展上报进同一个工作台窗口，与内置来源一起集中回看。
+          </p>
+
+          <div class="endpoint-row">
+            <div class="endpoint-box">
+              <code><span class="ep-verb">GET</span>/v1/workflows/{id}</code>
+              <button type="button" class="copy-mini" data-copy="GET /v1/workflows/{id}" data-i18n="common.copy">复制</button>
+            </div>
+            <div class="endpoint-box">
+              <code><span class="ep-verb">PUT</span>/v1/workflows/{id}</code>
+              <button type="button" class="copy-mini" data-copy="PUT /v1/workflows/{id}" data-i18n="common.copy">复制</button>
+            </div>
+          </div>
+
+          <div class="api-rules">
+            <div class="api-rule-item">
+              <strong data-i18n="api.r1Title">单助手独立密钥</strong>
+              <span data-i18n="api.r1Desc">在应用接入页为每个助手单独创建密钥，密钥仅在创建时可见一次。</span>
+            </div>
+            <div class="api-rule-item">
+              <strong data-i18n="api.r2Title">地址与端口以接入页为准</strong>
+              <span data-i18n="api.r2Desc">实际监听地址与端口请在工作台接入页查看，页面不硬编码本机端口或示例密钥。</span>
+            </div>
+            <div class="api-rule-item">
+              <strong data-i18n="api.r3Title">按助手隔离记录</strong>
+              <span data-i18n="api.r3Desc">同一个助手只能读取和更新自己上报的工作流记录，互不越权访问。</span>
+            </div>
+            <div class="api-rule-item">
+              <strong data-i18n="api.r4Title">明确的能力边界</strong>
+              <span data-i18n="api.r4Desc">仅用于本机工作流上报与查看，不提供远程派工，也不提供通用外部应用跳转。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Scope, Known Limitations & Upstream Acknowledgments -->
+    <section class="section" id="limits">
+      <div class="container dual-band">
+        <div class="limits-card">
+          <div class="card-top">
+            <h3 data-i18n="limits.title">数据范围与已知限制</h3>
+            <span class="mono-pill">v0.1.0</span>
+          </div>
+          <ul class="plain-list">
+            <li data-i18n="limits.l1">工作台汇总已登记来源在本机可读的记录，不替代原应用内的对话与编辑。</li>
+            <li data-i18n="limits.l2">预览深度取决于各来源可读内容，不能保证每一条记录都包含完整正文、图片或全部步骤。</li>
+            <li data-i18n="limits.l3">运行中、已读、未读相互独立；手动标记仅保存在工作台；最近更新不代表已完成，来源中断时可能只剩历史记录。</li>
+            <li data-i18n="limits.l4">ClawChat 仅读取已接入工作群的本机群记录，不含私聊内容，也不会把同一群内的多项工作自动拆成独立任务。</li>
+            <li data-i18n="limits.l5">v0.1.0 仅面向已验证的 Windows x64（需 WebView2）环境，提供简体中文界面；暂不含英文界面或其他平台版本。</li>
+          </ul>
+        </div>
+
+        <div class="ack-card">
+          <div class="card-top">
+            <h3 data-i18n="ack.title">上游致谢与许可说明</h3>
+            <span class="mono-pill" data-i18n="ack.pill">保留上游署名</span>
+          </div>
+          <p class="ack-body" data-i18n="ack.p1">
+            本项目基于 SessionView 修改。上游 LICENSE 标注为 MIT 与 Copyright (c) 2026 tyql688。本项目完整保留上游署名与许可文本。
+          </p>
+          <p class="ack-body" data-i18n="ack.p2">
+            源码采用 MIT 许可证。第三方名称和图标仅用于标识来源，权利归各自所有者，不在代码许可范围内。
+          </p>
+          <div class="ack-links">
+            <a class="link-btn" href="https://github.com/tyql688/sessionview" target="_blank" rel="noopener" data-i18n="ack.upstream">上游项目 SessionView ↗</a>
+            <a class="link-btn" id="ackRepoLink" href="#setup" data-i18n="ack.repo">仓库首页与发布说明</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2 data-i18n="faq.title">常见问题</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./mark.svg" alt="" width="22" height="22">
+        <span data-i18n="brand.name">我的工作台 · Agents_Workbench</span>
+        <span class="footer-sep">·</span>
+        <span id="footerVersion">v0.1.0</span>
+      </div>
+      <div class="footer-links">
+        <a id="footRepo" href="#setup">GitHub</a>
+        <a id="footReleases" href="#setup" data-i18n="footer.releases">发布说明</a>
+        <a href="https://github.com/tyql688/sessionview" target="_blank" rel="noopener">SessionView</a>
+        <button type="button" class="foot-lang" id="footerLangBtn">English</button>
+      </div>
+      <p class="footer-copy" data-i18n="footer.copy">
+        基于 SessionView (MIT, Copyright (c) 2026 tyql688) 修改 · 示例界面数据仅用于展示，不代表性能或采用率证明
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

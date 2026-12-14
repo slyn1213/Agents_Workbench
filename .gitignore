@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+*.sqlite*
+*.db*
+*.jsonl
+.env*
+*.log
+HANDOFF.md
+PRODUCT_FACTS.md
+PROMPT.md
+references/
+*.exe
+*.zip
